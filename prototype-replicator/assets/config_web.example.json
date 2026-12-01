@@ -1,0 +1,53 @@
+{
+  "base_url": "https://example.com",
+  "output_dir": "./output/prototype",
+  "probe_output_dir": "./output/prototype/probe",
+  "storage_state": "./state/login.json",
+  "viewport": { "width": 1440, "height": 900 },
+  "locale": "zh-CN",
+  "settle_ms": 2500,
+  "mode": "auto",
+  "auto": {
+    "paths": ["/project/myDocument", "/project/projectList"],
+    "max_items": 60,
+    "modes": ["click", "contextmenu", "hover"],
+    "depth": 1,
+    "wait_ms": 450
+  },
+  "ready_selector": "main, #app, table",
+  "routes": {
+    "recent": { "path": "/project/recent", "title": "最近打开" },
+    "myDocument": { "path": "/project/myDocument", "title": "我的文件" },
+    "projectList": { "path": "/project/projectList", "title": "项目文件" }
+  },
+  "float_selectors": [
+    { "sel": "[role=dialog]", "label": "dialog" },
+    { "sel": ".el-dialog", "label": "dialog" },
+    { "sel": ".el-drawer", "label": "drawer" },
+    { "sel": ".el-popper", "label": "popper" }
+  ],
+  "actions": [
+    {
+      "name": "ctxmenu_row",
+      "path": "/project/myDocument",
+      "steps": [
+        { "action": "right_click_row", "arg": 3 }
+      ]
+    },
+    {
+      "name": "ctx_share",
+      "path": "/project/myDocument",
+      "steps": [
+        { "action": "right_click_row", "arg": 3 },
+        { "action": "click_menu", "arg": "分享" }
+      ]
+    },
+    {
+      "name": "newfolder",
+      "path": "/project/myDocument",
+      "steps": [
+        { "action": "click_btn", "arg": "新建文件夹" }
+      ]
+    }
+  ]
+}
